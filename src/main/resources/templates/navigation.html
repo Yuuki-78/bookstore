@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+    <head>
+    </head>
+    <body>
+        <nav th:fragment="navigation">
+            <div class="ui stackable menu">
+                <a class="item" th:href="@{/books}"><i class="home icon"></i> Danh mục sách</a>
+
+                <!-- Khách hàng -->
+                <a class="item" th:href="@{/cart}" sec:authorize="hasRole('CUSTOMER')">
+                    <i class="shopping cart icon"></i> Giỏ hàng
+                    <span class="ui small red label"
+                          th:if="${session.cart != null and !session.cart.isEmpty()}"
+                          th:text="${session.cart.size()}">2</span>
+                </a>
+                <a class="item" th:href="@{/my-orders}" sec:authorize="hasRole('CUSTOMER')">
+                    <i class="list icon"></i> Đơn hàng của tôi
+                </a>
+
+                <!-- Quản trị viên -->
+                <a class="item" th:href="@{/stock}" sec:authorize="hasRole('BOSS')">
+                    <i class="warehouse icon"></i> Kho hàng
+                </a>
+                <a class="item" th:href="@{/admin/books/new}" sec:authorize="hasRole('BOSS')">
+                    <i class="plus icon"></i> Thêm sách
+                </a>
+                <a class="item" th:href="@{/orders}" sec:authorize="hasRole('BOSS')">
+                    <i class="clipboard list icon"></i> Đơn hàng
+                </a>
+                <a class="item" th:href="@{/customers}" sec:authorize="hasRole('BOSS')">
+                    <i class="users icon"></i> Khách hàng
+                </a>
+
+                <div class="right menu">
+                    <a class="item" th:href="@{/register}" sec:authorize="!isAuthenticated()">Đăng ký</a>
+                    <a class="item" th:href="@{/login}" sec:authorize="!isAuthenticated()">Đăng nhập</a>
+                    <span class="item" sec:authorize="isAuthenticated()">
+                        <i class="user icon"></i> <span sec:authentication="name">user</span>
+                    </span>
+                    <form class="item" sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post">
+                        <button type="submit" class="ui button">Đăng xuất</button>
+                    </form>
+                </div>
+            </div>
+        </nav>
+    </body>
+</html>

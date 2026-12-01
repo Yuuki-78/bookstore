@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{layout :: layout(content=~{:: #content}, title='Đơn hàng đã hoàn tất')}">
+    <head>
+    </head>
+    <body>
+        <section id="content">
+
+            <div class="ui info message" th:if="${#lists.isEmpty(ordersCompleted)}">Chưa có đơn hàng nào.</div>
+
+            <table class="ui celled table" th:unless="${#lists.isEmpty(ordersCompleted)}">
+                <thead>
+                    <tr>
+                        <th>Ngày đặt</th>
+                        <th>Khách hàng</th>
+                        <th>Chi tiết</th>
+                        <th>Tổng tiền</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="order : ${ordersCompleted}">
+                        <td th:text="${#temporals.format(order.dateCreated, 'dd/MM/yyyy HH:mm')}">01/01/2026 10:00</td>
+                        <td th:text="${usernames[order.userAccountIdentifier]}">alice</td>
+                        <td>
+                            <div th:each="line : ${order.orderLines}"
+                                 th:text="${line.quantity.amount} + ' x ' + ${line.productName}">1 x Clean Code</div>
+                        </td>
+                        <td th:text="${{order.total}}">34,99 €</td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </section>
+    </body>
+</html>

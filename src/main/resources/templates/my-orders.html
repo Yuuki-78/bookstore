@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{layout :: layout(content=~{:: #content}, title='Đơn hàng của tôi')}">
+    <head>
+    </head>
+    <body>
+        <section id="content">
+
+            <div class="ui info message" th:if="${#lists.isEmpty(orders)}">
+                Bạn chưa có đơn hàng nào. <a th:href="@{/books}">Xem danh mục sách</a>
+            </div>
+
+            <div class="ui segment" th:each="order : ${orders}">
+                <div class="ui two column grid">
+                    <div class="column">
+                        <strong>Ngày đặt:</strong>
+                        <span th:text="${#temporals.format(order.dateCreated, 'dd/MM/yyyy HH:mm')}">01/01/2026 10:00</span>
+                    </div>
+                    <div class="right aligned column">
+                        <span class="ui label" th:text="${order.orderStatus}">COMPLETED</span>
+                    </div>
+                </div>
+                <table class="ui very basic table">
+                    <tbody>
+                        <tr th:each="line : ${order.orderLines}">
+                            <td th:text="${line.productName}">Clean Code</td>
+                            <td th:text="${line.quantity.amount}">1</td>
+                            <td th:text="${{line.price}}">34,99 €</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <strong>Tổng cộng: </strong><span th:text="${{order.total}}">34,99 €</span>
+            </div>
+
+        </section>
+    </body>
+</html>

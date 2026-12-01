@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{layout :: layout(content=~{:: #content}, title='Giỏ hàng')}">
+    <head>
+    </head>
+    <body>
+        <section id="content">
+
+            <div th:unless="${cart.empty}">
+                <table class="ui celled table">
+                    <thead>
+                        <tr>
+                            <th>Sách</th>
+                            <th>Số lượng</th>
+                            <th>Thành tiền</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody th:remove="all-but-first">
+                        <tr th:each="item : ${cart}">
+                            <td th:text="${item.productName}">Clean Code</td>
+                            <td th:text="${item.quantity.amount}">2</td>
+                            <td th:text="${{item.price}}">69,98 €</td>
+                            <td>
+                                <form th:action="@{/cart/remove}" method="post">
+                                    <input type="hidden" name="itemId" th:value="${item.id}"/>
+                                    <button type="submit" class="ui tiny red basic button">
+                                        <i class="trash icon"></i> Xóa
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <th colspan="2">Tổng cộng</th>
+                            <th colspan="2" th:text="${{cart.price}}">69,98 €</th>
+                        </tr>
+                    </tfoot>
+                </table>
+
+                <form th:action="@{/checkout}" method="post">
+                    <p>Hình thức thanh toán: <strong>Tiền mặt khi nhận hàng</strong></p>
+                    <button type="submit" class="ui green button"><i class="check icon"></i> Đặt hàng</button>
+                    <a class="ui button" th:href="@{/books}">Tiếp tục mua sắm</a>
+                </form>
+            </div>
+
+            <div class="ui info message" th:if="${cart.empty}">
+                Giỏ hàng đang trống. <a th:href="@{/books}">Xem danh mục sách</a>
+            </div>
+
+        </section>
+    </body>
+</html>

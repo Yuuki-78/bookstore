@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout(content=~{:: #content}, title='Danh mục sách')}">
+    <head>
+    </head>
+    <body>
+        <section id="content">
+
+            <!-- Tìm kiếm theo tiêu đề / tác giả -->
+            <form class="ui form" th:action="@{/books}" method="get">
+                <div class="ui fluid action input">
+                    <input type="text" name="q" th:value="${q}" placeholder="Tìm theo tiêu đề hoặc tác giả..."/>
+                    <button type="submit" class="ui primary button"><i class="search icon"></i> Tìm kiếm</button>
+                </div>
+            </form>
+
+            <!-- Lọc theo thể loại -->
+            <div class="bs-genres">
+                <a class="ui basic tiny button" th:classappend="${selectedGenre == null and q == null} ? 'active'"
+                   th:href="@{/books}">Tất cả</a>
+                <a class="ui basic tiny button" th:each="g : ${genres}"
+                   th:classappend="${g == selectedGenre} ? 'active'"
+                   th:href="@{/books(genre=${g})}" th:text="${g}">Programming</a>
+            </div>
+
+            <div class="ui info message" th:if="${#lists.isEmpty(books)}">Không tìm thấy cuốn sách nào.</div>
+
+            <div class="ui link cards" th:remove="all-but-first">
+                <div class="ui card" th:each="b : ${books}">
+                    <a class="bs-cover" th:href="@{/books/{id}(id=${b.id})}"
+                       th:style="'background:hsl(' + ${#strings.length(b.name) * 37 % 360} + ',45%,38%)'">
+                        <i class="book icon"></i>
+                        <span th:text="${b.name}">Clean Code</span>
+                    </a>
+                    <div class="content">
+                        <a class="header" th:href="@{/books/{id}(id=${b.id})}" th:text="${b.name}">Clean Code</a>
+                        <div class="meta" th:text="${b.author}">Robert C. Martin</div>
+                    </div>
+                    <div class="extra content">
+                        <span class="right floated" th:text="${{b.price}}">34,99 €</span>
+                        <span class="ui tiny label" th:text="${b.genre}">Programming</span>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+    </body>
+</html>

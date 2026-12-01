@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{layout :: layout(content=~{:: #content}, title='Đăng ký tài khoản')}">
+    <head>
+    </head>
+    <body>
+        <section id="content">
+            <form class="ui form" th:action="@{/register}" th:object="${registrationForm}" method="post">
+
+                <div class="field" th:classappend="${#fields.hasErrors('name')} ? 'error'">
+                    <label for="name">Tên đăng nhập</label>
+                    <input type="text" id="name" th:field="*{name}"/>
+                    <div class="ui pointing red basic label" th:if="${#fields.hasErrors('name')}"
+                         th:errors="*{name}">Lỗi</div>
+                </div>
+
+                <div class="field" th:classappend="${#fields.hasErrors('password')} ? 'error'">
+                    <label for="password">Mật khẩu</label>
+                    <input type="password" id="password" th:field="*{password}"/>
+                    <div class="ui pointing red basic label" th:if="${#fields.hasErrors('password')}"
+                         th:errors="*{password}">Lỗi</div>
+                </div>
+
+                <div class="field" th:classappend="${#fields.hasErrors('address')} ? 'error'">
+                    <label for="address">Địa chỉ giao hàng</label>
+                    <input type="text" id="address" th:field="*{address}"/>
+                    <div class="ui pointing red basic label" th:if="${#fields.hasErrors('address')}"
+                         th:errors="*{address}">Lỗi</div>
+                </div>
+
+                <button type="submit" class="ui primary button">Đăng ký</button>
+            </form>
+        </section>
+    </body>
+</html>

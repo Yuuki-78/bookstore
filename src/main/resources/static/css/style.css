@@ -1,0 +1,61 @@
+.bs-header {
+	margin: 1em 0;
+	padding: 1.5em 2em;
+	border-radius: 6px;
+	color: #fff;
+	background: linear-gradient(120deg, #1b3a5c, #2f6d9f);
+}
+
+.bs-header h1 {
+	margin: 0;
+	font-size: 2.2em;
+}
+
+.bs-header p {
+	margin: .3em 0 0 0;
+	opacity: .85;
+}
+
+.bs-genres {
+	margin: 1em 0;
+}
+
+.bs-cover {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	height: 190px;
+	padding: 1em;
+	text-align: center;
+	color: #fff !important;
+	font-weight: bold;
+	line-height: 1.2;
+}
+
+.bs-cover .icon {
+	font-size: 2.2em;
+	margin: 0 0 .3em 0;
+}
+
+.bs-cover-big {
+	height: 280px;
+	border-radius: 6px;
+	font-size: 1.2em;
+}
+
+.bs-hint {
+	color: #666;
+	font-size: .9em;
+}
+
+.bs-footer {
+	margin: 3em 0 1em 0;
+	text-align: center;
+	color: #888;
+	font-size: .85em;
+}
+
+.ui.cards > .card {
+	width: 220px;
+}

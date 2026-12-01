@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+
+<html xmlns:th="http://www.thymeleaf.org" lang="vi"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:fragment="layout(content, title)">
+    <head>
+        <meta http-equiv="content-type" content="text/html; charset=UTF-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1"/>
+        <script th:src="@{/webjars/jquery/jquery.min.js}"
+                src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+        <script th:src="@{/webjars/Semantic-UI/semantic.min.js}"
+                src="https://cdn.jsdelivr.net/npm/semantic-ui@2.5.0/dist/semantic.min.js"></script>
+        <link th:href="@{/webjars/Semantic-UI/semantic.min.css}" rel="stylesheet"
+              href="https://cdn.jsdelivr.net/npm/semantic-ui@2.5.0/dist/semantic.min.css" type="text/css"/>
+        <link th:href="@{/css/style.css}" rel="stylesheet" href="../static/css/style.css" type="text/css"/>
+
+        <title th:text="${title} + ' - BookStore'">BookStore</title>
+    </head>
+    <body>
+        <div class="ui container">
+            <header class="bs-header">
+                <h1><i class="book icon"></i> BookStore</h1>
+                <p>Hiệu sách trực tuyến - phiên bản MVP</p>
+            </header>
+
+            <nav th:insert="~{navigation :: navigation}"></nav>
+
+            <h2 class="ui dividing header" th:text="${title}">Tiêu đề trang</h2>
+
+            <div class="ui positive message" th:if="${success}" th:text="${success}">Thành công</div>
+            <div class="ui negative message" th:if="${error}" th:text="${error}">Lỗi</div>
+
+            <section th:insert="${content}"></section>
+
+            <footer class="bs-footer">BookStore MVP - Lab 11 - Spring Boot &amp; Salespoint</footer>
+        </div>
+    </body>
+</html>

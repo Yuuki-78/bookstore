@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{layout :: layout(content=~{:: #content}, title='Thêm sách mới')}">
+    <head>
+    </head>
+    <body>
+        <section id="content">
+            <form class="ui form" th:action="@{/admin/books}" th:object="${bookForm}" method="post">
+
+                <div class="field" th:classappend="${#fields.hasErrors('title')} ? 'error'">
+                    <label for="title">Tiêu đề</label>
+                    <input type="text" id="title" th:field="*{title}"/>
+                    <div class="ui pointing red basic label" th:if="${#fields.hasErrors('title')}"
+                         th:errors="*{title}">Lỗi</div>
+                </div>
+
+                <div class="two fields">
+                    <div class="field" th:classappend="${#fields.hasErrors('author')} ? 'error'">
+                        <label for="author">Tác giả</label>
+                        <input type="text" id="author" th:field="*{author}"/>
+                        <div class="ui pointing red basic label" th:if="${#fields.hasErrors('author')}"
+                             th:errors="*{author}">Lỗi</div>
+                    </div>
+                    <div class="field" th:classappend="${#fields.hasErrors('isbn')} ? 'error'">
+                        <label for="isbn">ISBN</label>
+                        <input type="text" id="isbn" th:field="*{isbn}"/>
+                        <div class="ui pointing red basic label" th:if="${#fields.hasErrors('isbn')}"
+                             th:errors="*{isbn}">Lỗi</div>
+                    </div>
+                </div>
+
+                <div class="two fields">
+                    <div class="field">
+                        <label for="publisher">Nhà xuất bản</label>
+                        <input type="text" id="publisher" th:field="*{publisher}"/>
+                    </div>
+                    <div class="field" th:classappend="${#fields.hasErrors('genre')} ? 'error'">
+                        <label for="genre">Thể loại</label>
+                        <input type="text" id="genre" th:field="*{genre}" placeholder="Programming, Fiction, Science..."/>
+                        <div class="ui pointing red basic label" th:if="${#fields.hasErrors('genre')}"
+                             th:errors="*{genre}">Lỗi</div>
+                    </div>
+                </div>
+
+                <div class="two fields">
+                    <div class="field" th:classappend="${#fields.hasErrors('price')} ? 'error'">
+                        <label for="price">Giá (EUR)</label>
+                        <input type="number" step="0.01" min="0.01" id="price" th:field="*{price}"/>
+                        <div class="ui pointing red basic label" th:if="${#fields.hasErrors('price')}"
+                             th:errors="*{price}">Lỗi</div>
+                    </div>
+                    <div class="field" th:classappend="${#fields.hasErrors('stock')} ? 'error'">
+                        <label for="stock">Số lượng ban đầu</label>
+                        <input type="number" min="0" id="stock" th:field="*{stock}"/>
+                        <div class="ui pointing red basic label" th:if="${#fields.hasErrors('stock')}"
+                             th:errors="*{stock}">Lỗi</div>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="description">Mô tả</label>
+                    <textarea id="description" rows="3" th:field="*{description}"></textarea>
+                </div>
+
+                <button type="submit" class="ui primary button"><i class="save icon"></i> Lưu</button>
+                <a class="ui button" th:href="@{/stock}">Hủy</a>
+            </form>
+        </section>
+    </body>
+</html>

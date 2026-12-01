@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{layout :: layout(content=~{:: #content}, title='Kho hàng')}">
+    <head>
+    </head>
+    <body>
+        <section id="content">
+
+            <table class="ui celled table">
+                <thead>
+                    <tr>
+                        <th>Sách</th>
+                        <th>Tồn kho</th>
+                        <th>Nhập thêm hàng</th>
+                    </tr>
+                </thead>
+                <tbody th:remove="all-but-first">
+                    <tr th:each="item : ${stock}"
+                        th:classappend="${item.quantity.amount.intValue() &lt; 3} ? 'warning'">
+                        <td>
+                            <a th:href="@{/books/{id}(id=${item.product.id})}" th:text="${item.product.name}">Clean Code</a>
+                        </td>
+                        <td th:text="${item.quantity.amount}">10</td>
+                        <td>
+                            <form class="ui form" th:action="@{/stock/{id}/restock(id=${item.product.id})}" method="post">
+                                <div class="ui action input">
+                                    <input type="number" name="amount" min="1" max="1000" value="10"/>
+                                    <button type="submit" class="ui button"><i class="plus icon"></i> Nhập</button>
+                                </div>
+                            </form>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <p class="bs-hint">Các dòng tô vàng là sách sắp hết hàng (dưới 3 cuốn).</p>
+
+        </section>
+    </body>
+</html>
